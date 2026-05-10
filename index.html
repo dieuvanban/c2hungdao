@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Web Tin Tức Trường Học</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#f2f5fa;
+}
+
+header{
+background:#0d47a1;
+color:white;
+padding:20px;
+}
+
+.menu{
+background:#1565c0;
+padding:10px;
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.menu button{
+border:none;
+padding:10px 16px;
+background:white;
+cursor:pointer;
+border-radius:8px;
+font-weight:bold;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:14px;
+overflow:hidden;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+cursor:pointer;
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-content{
+padding:15px;
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.9);
+overflow:auto;
+padding:20px;
+z-index:999;
+}
+
+.modal-box{
+background:white;
+max-width:1000px;
+margin:auto;
+border-radius:16px;
+overflow:hidden;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:12px;
+margin-top:20px;
+}
+
+.gallery img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:12px;
+}
+
+.close-btn{
+position:fixed;
+top:20px;
+right:20px;
+background:red;
+color:white;
+border:none;
+width:45px;
+height:45px;
+border-radius:50%;
+font-size:20px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>TRƯỜNG THCS DEMO</h1>
+<p>Cổng thông tin điện tử</p>
+</header>
+
+<div class="menu">
+<button onclick="filterNews('all')">Tất cả</button>
+<button onclick="filterNews('Thông báo')">Thông báo</button>
+<button onclick="filterNews('Hoạt động')">Hoạt động</button>
+</div>
+
+<div class="container">
+
+<div class="grid" id="news-grid"></div>
+
+</div>
+
+<div class="modal" id="modal">
+
+<button class="close-btn" onclick="closeModal()">✕</button>
+
+<div class="modal-box" id="modal-box"></div>
+
+</div>
+
+<script>
+
+let NEWS = [];
+
+async function loadNews(){
+
+const res = await fetch("news.json?v=" + Date.now());
+
+NEWS = await res.json();
+
+renderNews(NEWS);
+}
+
+function renderNews(list){
+
+document.getElementById("news-grid").innerHTML =
+list.map((item,index)=>`
+
+<div class="card" onclick="openNews(${NEWS.indexOf(item)})">
+
+<img src="${item.image}">
+
+<div class="card-content">
+
+<h3>${item.title}</h3>
+
+<p>${item.summary}</p>
+
+</div>
+
+</div>
+
+`).join("");
+}
+
+function filterNews(category){
+
+if(category === "all"){
+
+renderNews(NEWS);
+
+return;
+}
+
+renderNews(
+NEWS.filter(x=>x.category === category)
+);
+}
+
+function buildGallery(folder,total){
+
+let html = '<div class="gallery">';
+
+for(let i=1;i<=total;i++){
+
+html += `
+<img src="images/${folder}/${i}.jpg">
+`;
+
+}
+
+html += '</div>';
+
+return html;
+}
+
+function openNews(index){
+
+const item = NEWS[index];
+
+let youtube = "";
+
+if(item.youtube){
+
+youtube = `
+<iframe
+src="https://www.youtube.com/embed/${item.youtube}"
+style="width:100%;aspect-ratio:16/9;border:none;"
+allowfullscreen>
+</iframe>
+`;
+}
+
+let gallery = "";
+
+if(item.folder){
+
+gallery = buildGallery(item.folder,item.total);
+}
+
+document.getElementById("modal-box").innerHTML = `
+
+<img src="${item.image}"
+style="width:100%;max-height:500px;object-fit:cover;">
+
+<div style="padding:25px;line-height:1.8;">
+
+<h1>${item.title}</h1>
+
+<p>${item.date} | ${item.category}</p>
+
+${youtube}
+
+<div>
+${item.content}
+</div>
+
+${gallery}
+
+</div>
+`;
+
+document.getElementById("modal").style.display = "block";
+}
+
+function closeModal(){
+
+document.getElementById("modal").style.display = "none";
+}
+
+loadNews();
+
+</script>
+
+</body>
+</html>

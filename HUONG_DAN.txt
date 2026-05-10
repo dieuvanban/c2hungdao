@@ -1,0 +1,23 @@
+CHỈ CÒN 2 FILE:
+
+1. index.html
+- toàn bộ giao diện
+- css
+- javascript
+
+2. news.json
+- toàn bộ bài viết
+
+ALBUM ẢNH:
+
+Upload:
+images/khai-giang/1.jpg
+images/khai-giang/2.jpg
+...
+
+Trong news.json:
+
+"folder":"khai-giang",
+"total":10
+
+=> web tự load 10 ảnh.
