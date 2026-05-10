@@ -3,56 +3,164 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Web Tin Tức Trường Học</title>
+<title>Cổng thông tin trường học</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
-body{
+
+*{
 margin:0;
-font-family:Arial;
-background:#f2f5fa;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#f3f6fb;
+color:#222;
 }
 
 header{
 background:#0d47a1;
-color:white;
+color:#fff;
 padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo-icon{
+width:70px;
+height:70px;
+border-radius:50%;
+background:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:32px;
+color:#0d47a1;
+}
+
+.hero{
+height:360px;
+background:url('https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1600&auto=format&fit=crop') center/cover;
+position:relative;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.55);
+}
+
+.hero-content{
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:#fff;
+padding:20px;
+z-index:2;
+}
+
+.hero-content h1{
+font-size:48px;
+margin-bottom:15px;
+}
+
+.hero-content p{
+font-size:20px;
 }
 
 .menu{
 background:#1565c0;
-padding:10px;
 display:flex;
-gap:10px;
+justify-content:center;
 flex-wrap:wrap;
 }
 
 .menu button{
+background:none;
 border:none;
-padding:10px 16px;
-background:white;
-cursor:pointer;
-border-radius:8px;
+color:#fff;
+padding:16px 24px;
 font-weight:bold;
+cursor:pointer;
+font-size:15px;
+}
+
+.menu button:hover,
+.active-menu{
+background:#0d47a1;
 }
 
 .container{
-max-width:1200px;
+max-width:1250px;
 margin:auto;
-padding:20px;
+padding:30px 20px;
+}
+
+.section-title{
+font-size:30px;
+color:#0d47a1;
+margin-bottom:25px;
+}
+
+.featured{
+background:#fff;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,0.12);
+margin-bottom:40px;
+cursor:pointer;
+}
+
+.featured img{
+width:100%;
+height:500px;
+object-fit:cover;
+}
+
+.featured-content{
+padding:25px;
+}
+
+.featured-content h2{
+font-size:34px;
+margin-bottom:15px;
+color:#0d47a1;
 }
 
 .grid{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-gap:20px;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
 }
 
 .card{
-background:white;
-border-radius:14px;
+background:#fff;
+border-radius:16px;
 overflow:hidden;
-box-shadow:0 4px 12px rgba(0,0,0,0.1);
+box-shadow:0 4px 15px rgba(0,0,0,0.1);
+transition:0.3s;
 cursor:pointer;
+}
+
+.card:hover{
+transform:translateY(-5px);
 }
 
 .card img{
@@ -62,81 +170,229 @@ object-fit:cover;
 }
 
 .card-content{
-padding:15px;
+padding:18px;
+}
+
+.badge{
+display:inline-block;
+background:#e3f2fd;
+color:#1565c0;
+padding:6px 12px;
+border-radius:10px;
+font-size:13px;
+margin-bottom:12px;
+}
+
+.date{
+font-size:13px;
+color:#777;
+margin-bottom:10px;
+}
+
+.card h3{
+margin-bottom:12px;
+color:#0d47a1;
+}
+
+footer{
+background:#0d47a1;
+color:#fff;
+text-align:center;
+padding:25px;
+margin-top:40px;
 }
 
 .modal{
 display:none;
 position:fixed;
 inset:0;
-background:rgba(0,0,0,0.9);
+background:rgba(0,0,0,0.92);
 overflow:auto;
 padding:20px;
-z-index:999;
+z-index:9999;
 }
 
 .modal-box{
-background:white;
+background:#fff;
 max-width:1000px;
 margin:auto;
-border-radius:16px;
+border-radius:18px;
 overflow:hidden;
-}
-
-.gallery{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:12px;
-margin-top:20px;
-}
-
-.gallery img{
-width:100%;
-height:220px;
-object-fit:cover;
-border-radius:12px;
+position:relative;
 }
 
 .close-btn{
 position:fixed;
 top:20px;
 right:20px;
-background:red;
-color:white;
-border:none;
 width:45px;
 height:45px;
+border:none;
 border-radius:50%;
-font-size:20px;
+background:red;
+color:#fff;
+font-size:22px;
 cursor:pointer;
+z-index:99999;
 }
+
+.modal-cover{
+width:100%;
+max-height:520px;
+object-fit:cover;
+}
+
+.modal-content{
+padding:28px;
+line-height:1.9;
+font-size:17px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin-top:25px;
+}
+
+.gallery img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:14px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.03);
+}
+
+.viewer{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.96);
+z-index:999999;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.viewer img{
+max-width:95%;
+max-height:95%;
+border-radius:14px;
+}
+
+@media(max-width:768px){
+
+.hero-content h1{
+font-size:30px;
+}
+
+.featured img{
+height:280px;
+}
+
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>TRƯỜNG THCS DEMO</h1>
+
+<div class="logo">
+
+<div class="logo-icon">
+🏫
+</div>
+
+<div>
+<h2>TRƯỜNG THCS DEMO</h2>
 <p>Cổng thông tin điện tử</p>
+</div>
+
+</div>
+
+<div>
+<i class="fas fa-eye"></i>
+<span id="views">0</span> lượt xem
+</div>
+
 </header>
 
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>CỔNG THÔNG TIN NHÀ TRƯỜNG</h1>
+
+<p>Tin tức - Hoạt động - Thông báo</p>
+
+</div>
+
+</section>
+
 <div class="menu">
-<button onclick="filterNews('all')">Tất cả</button>
-<button onclick="filterNews('Thông báo')">Thông báo</button>
-<button onclick="filterNews('Hoạt động')">Hoạt động</button>
+
+<button class="active-menu"
+onclick="filterNews('all',this)">
+Trang chủ
+</button>
+
+<button onclick="filterNews('Thông báo',this)">
+Thông báo
+</button>
+
+<button onclick="filterNews('Hoạt động',this)">
+Hoạt động
+</button>
+
+<button onclick="filterNews('Đoàn đội',this)">
+Đoàn đội
+</button>
+
 </div>
 
 <div class="container">
 
-<div class="grid" id="news-grid"></div>
+<h2 class="section-title">
+Tin nổi bật
+</h2>
+
+<div id="featured"></div>
+
+<h2 class="section-title">
+Tin mới nhất
+</h2>
+
+<div class="grid" id="grid"></div>
 
 </div>
 
+<footer>
+© 2026 TRƯỜNG THCS DEMO
+</footer>
+
 <div class="modal" id="modal">
 
-<button class="close-btn" onclick="closeModal()">✕</button>
+<button class="close-btn"
+onclick="closeModal()">
+✕
+</button>
 
 <div class="modal-box" id="modal-box"></div>
+
+</div>
+
+<div class="viewer"
+id="viewer"
+onclick="closeViewer()">
+
+<img id="viewer-img">
 
 </div>
 
@@ -146,23 +402,62 @@ let NEWS = [];
 
 async function loadNews(){
 
-const res = await fetch("news.json?v=" + Date.now());
+const res = await fetch("news.json?v="+Date.now());
 
 NEWS = await res.json();
 
+renderFeatured(NEWS[0]);
+
 renderNews(NEWS);
+
+loadViews();
+}
+
+function renderFeatured(item){
+
+document.getElementById("featured").innerHTML = `
+
+<div class="featured"
+onclick="openNews(0)">
+
+<img src="${item.image}">
+
+<div class="featured-content">
+
+<div class="badge">
+${item.category}
+</div>
+
+<h2>${item.title}</h2>
+
+<p>${item.summary}</p>
+
+</div>
+
+</div>
+
+`;
 }
 
 function renderNews(list){
 
-document.getElementById("news-grid").innerHTML =
+document.getElementById("grid").innerHTML =
 list.map((item,index)=>`
 
-<div class="card" onclick="openNews(${NEWS.indexOf(item)})">
+<div class="card"
+onclick="openNews(${NEWS.indexOf(item)})">
 
 <img src="${item.image}">
 
 <div class="card-content">
+
+<div class="date">
+${item.date}
+</div>
+
+<div class="badge">
+${item.category}
+</div>
 
 <h3>${item.title}</h3>
 
@@ -175,7 +470,12 @@ list.map((item,index)=>`
 `).join("");
 }
 
-function filterNews(category){
+function filterNews(category,btn){
+
+document.querySelectorAll(".menu button")
+.forEach(x=>x.classList.remove("active-menu"));
+
+btn.classList.add("active-menu");
 
 if(category === "all"){
 
@@ -196,7 +496,8 @@ let html = '<div class="gallery">';
 for(let i=1;i<=total;i++){
 
 html += `
-<img src="images/${folder}/${i}.jpg">
+<img src="images/${folder}/${i}.jpg"
+onclick="openViewer(this.src)">
 `;
 
 }
@@ -217,7 +518,7 @@ if(item.youtube){
 youtube = `
 <iframe
 src="https://www.youtube.com/embed/${item.youtube}"
-style="width:100%;aspect-ratio:16/9;border:none;"
+style="width:100%;aspect-ratio:16/9;border:none;border-radius:14px;margin-top:20px;"
 allowfullscreen>
 </iframe>
 `;
@@ -233,13 +534,17 @@ gallery = buildGallery(item.folder,item.total);
 document.getElementById("modal-box").innerHTML = `
 
 <img src="${item.image}"
-style="width:100%;max-height:500px;object-fit:cover;">
+class="modal-cover">
 
-<div style="padding:25px;line-height:1.8;">
+<div class="modal-content">
 
-<h1>${item.title}</h1>
+<h1 style="margin-bottom:15px;color:#0d47a1">
+${item.title}
+</h1>
 
-<p>${item.date} | ${item.category}</p>
+<div style="margin-bottom:20px;color:#666">
+${item.date} | ${item.category}
+</div>
 
 ${youtube}
 
@@ -250,14 +555,47 @@ ${item.content}
 ${gallery}
 
 </div>
+
 `;
 
 document.getElementById("modal").style.display = "block";
+
+increaseViews();
 }
 
 function closeModal(){
 
 document.getElementById("modal").style.display = "none";
+}
+
+function openViewer(src){
+
+document.getElementById("viewer-img").src = src;
+
+document.getElementById("viewer").style.display = "flex";
+}
+
+function closeViewer(){
+
+document.getElementById("viewer").style.display = "none";
+}
+
+function increaseViews(){
+
+let v = localStorage.getItem("school_views") || 0;
+
+v++;
+
+localStorage.setItem("school_views",v);
+
+document.getElementById("views").innerText = v;
+}
+
+function loadViews(){
+
+let v = localStorage.getItem("school_views") || 0;
+
+document.getElementById("views").innerText = v;
 }
 
 loadNews();
